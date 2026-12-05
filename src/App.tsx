@@ -1,5 +1,5 @@
 import '@/App.css'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Eye from '@/assets/eye.svg'
 import EyeOff from '@/assets/eye-off.svg'
 import Maximize from '@/assets/maximize.svg'
@@ -35,23 +35,35 @@ const App: React.FC = () => {
     setIsOpenConfiguration(false)
   }
 
-  // Register header icon keyboard shortcuts
-  document.addEventListener('keydown', (event) => {
-    if (isOpenConfiguration) return
-    switch (event.key) {
-      case 'c':
-        setIsOpenConfiguration(true)
-        break
-      // TODO: fix this
-      // case 'm':
-      //   setTimeout(() => toggleBackgroundMask(), 0)
-      //   break
-      case 'f':
-        document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()
-        break
-      default:
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent): void => {
+      const target = event.target
+      if (
+        target instanceof HTMLElement &&
+        (['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName) || target.isContentEditable)
+      )
+        return
+      switch (event.key) {
+        case 'c': {
+          setIsOpenConfiguration((prev) => !prev)
+          break
+        }
+        case 'm': {
+          toggleBackgroundMask()
+          break
+        }
+        case 'f': {
+          document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()
+          break
+        }
+        default: {
+          break
+        }
+      }
     }
-  })
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [toggleBackgroundMask])
 
   return (
     <div className="layout" data-position={settings.widgetsPosition}>
