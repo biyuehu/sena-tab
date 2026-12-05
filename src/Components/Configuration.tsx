@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { REFER_URL } from '@/constants/mapping'
 import { f, t } from '@/i18n'
 import type { Settings } from '@/store/schema'
+import pkg from '../../package.json'
 import BackgroundEditor from './Configuration/BackgroundEditor'
 import { SelectField } from './Configuration/shared'
 import WidgetsEditor from './Configuration/WidgetsEditor'
@@ -13,14 +14,15 @@ interface ConfigurationProps {
   onCancel: () => void
 }
 
-type Tab = 'background' | 'widgets' | 'language' | 'advanced'
+type Tab = 'background' | 'widgets' | 'language' | 'advanced' | 'about'
 
 const Configuration: React.FC<ConfigurationProps> = ({ state, initial, onSave, onCancel }) => {
   const tabs: { value: Tab; label: string }[] = [
     { value: 'background', label: t`config.tab.background` },
     { value: 'widgets', label: t`config.tab.widgets` },
     { value: 'language', label: t`config.tab.language` },
-    { value: 'advanced', label: t`config.tab.advanced` }
+    { value: 'advanced', label: t`config.tab.advanced` },
+    { value: 'about', label: t`config.tab.about` }
   ]
 
   const languageOptions = [
@@ -139,6 +141,36 @@ const Configuration: React.FC<ConfigurationProps> = ({ state, initial, onSave, o
                     placeholder={t`configuration.placeholder`}
                   />
                   {jsonError && <p className="config-error">{f('configuration.jsonError', jsonError)}</p>}
+                </div>
+              )}
+              {tab === 'about' && (
+                <div className="config-section config-about">
+                  <div className="config-about-header">
+                    <h3>SenaTab</h3>
+                    <p>{t`config.about.description`}</p>
+                  </div>
+                  <div className="config-about-list">
+                    <div className="config-about-row">
+                      <span>{t`config.about.version`}</span>
+                      <span>v{pkg.version}</span>
+                    </div>
+                    <div className="config-about-row">
+                      <span>{t`config.about.license`}</span>
+                      <span>{pkg.license}</span>
+                    </div>
+                    <div className="config-about-row">
+                      <span>{t`config.about.repo`}</span>
+                      <a href="https://github.com/biyuehu/sena-tab" target="_blank" rel="noreferrer">
+                        biyuehu/sena-tab
+                      </a>
+                    </div>
+                    <div className="config-about-row">
+                      <span>{t`config.about.shortcuts`}</span>
+                      <span className="config-about-shortcuts">
+                        <kbd>c</kbd> <kbd>m</kbd> <kbd>f</kbd> <kbd>/</kbd>
+                      </span>
+                    </div>
+                  </div>
                 </div>
               )}
             </div>

@@ -498,3 +498,56 @@ footer > div:last-child {
   color: #c0392b;
   font-size: 0.85rem;
 }
+
+.config-about {
+  gap: 1rem;
+}
+
+.config-about-header h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.2rem;
+}
+
+.config-about-header p {
+  margin: 0;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.config-about-list {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.config-about-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.9rem;
+}
+
+.config-about-row + .config-about-row {
+  border-top: 1px solid #e5e7eb;
+}
+
+.config-about-row a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+.config-about-row a:hover {
+  text-decoration: underline;
+}
+
+.config-about-shortcuts kbd {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  font-size: 0.8rem;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  background: #f9fafb;
+}
