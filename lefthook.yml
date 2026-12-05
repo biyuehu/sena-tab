@@ -1,6 +1,6 @@
 pre-commit:
   commands:
     fix:
-      glob: "*.{ts,json}"
+      glob: "*.{ts,tsx,js,jsx,json,css}"
       run: bun fix --staged
       stage_fixed: true

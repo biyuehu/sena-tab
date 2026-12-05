@@ -29,8 +29,7 @@ const Search: React.FC<SearchProps> = ({ engine }) => {
     window.location.href = (result?.search_url ?? engine).replaceAll('{value}', encodeURIComponent(trimmed))
   }
 
-  const displayValue =
-    activeIndex >= 0 && activeIndex < filteredHistory.length ? filteredHistory[activeIndex] : query
+  const displayValue = activeIndex >= 0 && activeIndex < filteredHistory.length ? filteredHistory[activeIndex] : query
 
   return (
     <div className="search-box">
