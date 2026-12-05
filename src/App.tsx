@@ -74,7 +74,7 @@ const App: React.FC = () => {
   }, [toggleBackgroundMask])
 
   return (
-    <div className="layout" data-position={settings.widgetsPosition}>
+    <div className="layout">
       <Background settings={settings.background} />
       <header>
         <img

@@ -38,107 +38,113 @@ const Widgets: React.FC<WidgetsProps> = ({ widgets, language }) => {
     (w): w is Extract<Settings['widgets'][number], { type: 'location' }> => w.type === 'location'
   )
 
-  return (
-    <>
-      {widgets.map((widget, index) => {
-        let element: JSX.Element
-        switch (widget.type) {
-          case 'time': {
-            element = (
-              <>
-                {widget.format === 'clock' ? (
-                  <Clock time={currentTime} showMinutes={widget.showMinutes} showSeconds={widget.showSeconds} />
-                ) : (
-                  <h1 className="time">
-                    {new Intl.DateTimeFormat(language.replaceAll('_', '-'), {
-                      hour: 'numeric',
-                      minute: widget.showMinutes ? 'numeric' : undefined,
-                      second: widget.showSeconds ? 'numeric' : undefined,
-                      hour12: widget.format === '12h'
-                    }).format(currentTime)}
-                  </h1>
-                )}
-                {widget.showDate && (
-                  <>
-                    <hr />
-                    <h2 className="date">
-                      {' '}
-                      {new Intl.DateTimeFormat(language.replaceAll('_', '-'), {
-                        // year: 'numeric',
-                        month: 'short',
-                        day: 'numeric',
-                        weekday: 'long'
-                      }).format(currentTime)}
-                    </h2>
-                  </>
-                )}
-              </>
-            )
-            break
-          }
-          case 'greeting': {
-            element = (
-              <h1 className="greeting">
-                {f(
-                  widget.name ? `greeting.withName.${greetingNum}` : `greeting.withoutName.${greetingNum}`,
-                  widget.name
-                )}
+  const grouped = new Map<string, JSX.Element[]>()
+  for (const [index, widget] of widgets.entries()) {
+    let element: JSX.Element
+    switch (widget.type) {
+      case 'time': {
+        element = (
+          <>
+            {widget.format === 'clock' ? (
+              <Clock time={currentTime} showMinutes={widget.showMinutes} showSeconds={widget.showSeconds} />
+            ) : (
+              <h1 className="time">
+                {new Intl.DateTimeFormat(language.replaceAll('_', '-'), {
+                  hour: 'numeric',
+                  minute: widget.showMinutes ? 'numeric' : undefined,
+                  second: widget.showSeconds ? 'numeric' : undefined,
+                  hour12: widget.format === '12h'
+                }).format(currentTime)}
               </h1>
-            )
-            break
-          }
-          case 'search': {
-            element = <Search engine={widget.engine} />
-            break
-          }
-          case 'quote': {
-            if (!isSetQuote) {
-              setIsSetQuote(true)
-              if (widget.quote === 'custom') {
-                setQuote(widget.code)
-              } else if (widget.quote === 'hitokoto') {
-                fetch('https://i.arimuraromi.com/api/hitokoto')
-                  .then((res) => res.json())
-                  .then((res) => {
-                    const who = res.fromWho ? `${res.fromWho}「${res.from}」` : `「${res.from}」`
-                    const attribution = res.from ? ` — ${who}` : res.fromWho ? ` — ${res.fromWho}` : ''
-                    setQuote(
-                      /* html */ `<a href="https://i.arimuraromi.com/hitokoto/${res.uuid}" target="_blank">${res.msg.length > 100 ? `${res.msg.substring(0, 100)}...` : res.msg}${attribution}</a>`
-                    )
-                  })
-              } else {
-                fetch(`https://i.arimuraromi.com/api/utils/words/${widget.quote}`)
-                  .then((res) => res.json())
-                  .then((res) => setQuote(res.english ? `${res.english}<br/>${res.chinese}` : res.text))
-              }
-            }
-            // biome-ignore lint: *
-            element = <div className="quote" dangerouslySetInnerHTML={{ __html: quote }} />
-            break
-          }
-          case 'location': {
-            element = <Location mode={widget.mode} city={widget.city} language={language} />
-            break
-          }
-          case 'weather': {
-            element = (
-              <Weather
-                unit={widget.unit}
-                mode={locationWidget ? locationWidget.mode : widget.mode}
-                city={locationWidget ? locationWidget.city : widget.city}
-                showDetails={widget.showDetails}
-                language={language}
-              />
-            )
-            break
-          }
-          default: {
-            element = <div>{f('widget.unknown', widget.type)}</div>
-            break
+            )}
+            {widget.showDate && (
+              <>
+                <hr />
+                <h2 className="date">
+                  {' '}
+                  {new Intl.DateTimeFormat(language.replaceAll('_', '-'), {
+                    // year: 'numeric',
+                    month: 'short',
+                    day: 'numeric',
+                    weekday: 'long'
+                  }).format(currentTime)}
+                </h2>
+              </>
+            )}
+          </>
+        )
+        break
+      }
+      case 'greeting': {
+        element = (
+          <h1 className="greeting">
+            {f(widget.name ? `greeting.withName.${greetingNum}` : `greeting.withoutName.${greetingNum}`, widget.name)}
+          </h1>
+        )
+        break
+      }
+      case 'search': {
+        element = <Search engine={widget.engine} />
+        break
+      }
+      case 'quote': {
+        if (!isSetQuote) {
+          setIsSetQuote(true)
+          if (widget.quote === 'custom') {
+            setQuote(widget.code)
+          } else if (widget.quote === 'hitokoto') {
+            fetch('https://i.arimuraromi.com/api/hitokoto')
+              .then((res) => res.json())
+              .then((res) => {
+                const who = res.fromWho ? `${res.fromWho}「${res.from}」` : `「${res.from}」`
+                const attribution = res.from ? ` — ${who}` : res.fromWho ? ` — ${res.fromWho}` : ''
+                setQuote(
+                  /* html */ `<a href="https://i.arimuraromi.com/hitokoto/${res.uuid}" target="_blank">${res.msg.length > 100 ? `${res.msg.substring(0, 100)}...` : res.msg}${attribution}</a>`
+                )
+              })
+          } else {
+            fetch(`https://i.arimuraromi.com/api/utils/words/${widget.quote}`)
+              .then((res) => res.json())
+              .then((res) => setQuote(res.english ? `${res.english}<br/>${res.chinese}` : res.text))
           }
         }
-        return <Fragment key={index.toFixed()}>{element}</Fragment>
-      })}
+        // biome-ignore lint: *
+        element = <div className="quote" dangerouslySetInnerHTML={{ __html: quote }} />
+        break
+      }
+      case 'location': {
+        element = <Location mode={widget.mode} city={widget.city} language={language} />
+        break
+      }
+      case 'weather': {
+        element = (
+          <Weather
+            unit={widget.unit}
+            mode={locationWidget ? locationWidget.mode : widget.mode}
+            city={locationWidget ? locationWidget.city : widget.city}
+            showDetails={widget.showDetails}
+            language={language}
+          />
+        )
+        break
+      }
+      default: {
+        element = <div>{f('widget.unknown', widget.type)}</div>
+        break
+      }
+    }
+    const list = grouped.get(widget.position) ?? []
+    list.push(<Fragment key={index.toFixed()}>{element}</Fragment>)
+    grouped.set(widget.position, list)
+  }
+
+  return (
+    <>
+      {Array.from(grouped.entries()).map(([position, items]) => (
+        <div key={position} className="widget-slot" data-position={position}>
+          {items}
+        </div>
+      ))}
     </>
   )
 }

@@ -42,9 +42,9 @@ export const DEFAULT_SETTINGS: Settings = {
     blur: 0,
     luminosity: -80
   },
-  widgetsPosition: 'center',
   widgets: [
     {
+      position: 'center',
       type: 'time',
       format: '24h',
       showDate: false,
@@ -52,14 +52,17 @@ export const DEFAULT_SETTINGS: Settings = {
       showSeconds: false
     },
     {
+      position: 'center',
       type: 'greeting',
       name: ''
     },
     {
+      position: 'center',
       type: 'search',
       engine: 'google'
     },
     {
+      position: 'center',
       type: 'quote',
       quote: 'ce'
     }

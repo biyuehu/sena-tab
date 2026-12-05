@@ -12,13 +12,13 @@ interface WidgetsEditorProps {
 }
 
 const DEFAULTS_BY_TYPE: Record<Widget['type'], Widget> = {
-  time: { type: 'time', format: '24h', showDate: false, showMinutes: true, showSeconds: false },
-  greeting: { type: 'greeting', name: '' },
-  search: { type: 'search', engine: 'google' },
-  quote: { type: 'quote', quote: 'ce' },
-  links: { type: 'links', showIcon: true, links: [] },
-  location: { type: 'location', mode: 'auto', city: '' },
-  weather: { type: 'weather', unit: 'celsius', mode: 'auto', city: '', showDetails: false }
+  time: { position: 'center', type: 'time', format: '24h', showDate: false, showMinutes: true, showSeconds: false },
+  greeting: { position: 'center', type: 'greeting', name: '' },
+  search: { position: 'center', type: 'search', engine: 'google' },
+  quote: { position: 'center', type: 'quote', quote: 'ce' },
+  links: { position: 'center', type: 'links', showIcon: true, links: [] },
+  location: { position: 'center', type: 'location', mode: 'auto', city: '' },
+  weather: { position: 'center', type: 'weather', unit: 'celsius', mode: 'auto', city: '', showDetails: false }
 }
 
 const SEARCH_ENGINE_OPTIONS = ENGINES.map(({ key, name }) => ({ value: key, label: name }))
@@ -97,7 +97,11 @@ const WidgetFields: React.FC<{
             value={widget.quote}
             options={quoteOptions}
             onChange={(quote) =>
-              onChange(quote === 'custom' ? { type: 'quote', quote: 'custom', code: '' } : { type: 'quote', quote })
+              onChange(
+                quote === 'custom'
+                  ? { position: widget.position, type: 'quote', quote: 'custom', code: '' }
+                  : { position: widget.position, type: 'quote', quote }
+              )
             }
           />
           {widget.quote === 'custom' && (
@@ -266,6 +270,22 @@ const WidgetsEditor: React.FC<WidgetsEditorProps> = ({ value, onChange }) => {
               </button>
             </div>
           </div>
+          <SelectField
+            label={t`config.widget.position`}
+            value={widget.position}
+            options={[
+              { value: 'top-left' as const, label: t`config.widget.position.topLeft` },
+              { value: 'top-center' as const, label: t`config.widget.position.topCenter` },
+              { value: 'top-right' as const, label: t`config.widget.position.topRight` },
+              { value: 'center-left' as const, label: t`config.widget.position.centerLeft` },
+              { value: 'center' as const, label: t`config.widget.position.center` },
+              { value: 'center-right' as const, label: t`config.widget.position.centerRight` },
+              { value: 'bottom-left' as const, label: t`config.widget.position.bottomLeft` },
+              { value: 'bottom-center' as const, label: t`config.widget.position.bottomCenter` },
+              { value: 'bottom-right' as const, label: t`config.widget.position.bottomRight` }
+            ]}
+            onChange={(position) => updateAt(index, { ...widget, position })}
+          />
           <WidgetFields
             widget={widget}
             onChange={(next) => updateAt(index, next)}

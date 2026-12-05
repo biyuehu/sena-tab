@@ -6,6 +6,18 @@ const backgroundDisplaySchema = {
   luminosity: Tsu.Number().int().range(-100, 100)
 }
 
+const positionSchema = Tsu.Enum(
+  Tsu.Literal('top-left'),
+  Tsu.Literal('top-center'),
+  Tsu.Literal('top-right'),
+  Tsu.Literal('center-left'),
+  Tsu.Literal('center'),
+  Tsu.Literal('center-right'),
+  Tsu.Literal('bottom-left'),
+  Tsu.Literal('bottom-center'),
+  Tsu.Literal('bottom-right')
+)
+
 export const settingsSchema = Tsu.Object({
   background: Tsu.Custom<
     | { type: 'url'; url: string[]; blur: number; luminosity: number }
@@ -51,73 +63,67 @@ export const settingsSchema = Tsu.Object({
     }
   }),
   widgets: Tsu.Array(
-    Tsu.Union(
+    Tsu.Intersection(
       Tsu.Object({
-        type: Tsu.Literal('time'),
-        format: Tsu.Enum(Tsu.Literal('clock'), Tsu.Literal('12h'), Tsu.Literal('24h')),
-        showDate: Tsu.Boolean(),
-        showMinutes: Tsu.Boolean(),
-        showSeconds: Tsu.Boolean()
+        position: positionSchema
       }),
-      Tsu.Intersection(
+      Tsu.Union(
         Tsu.Object({
-          type: Tsu.Literal('quote')
+          type: Tsu.Literal('time'),
+          format: Tsu.Enum(Tsu.Literal('clock'), Tsu.Literal('12h'), Tsu.Literal('24h')),
+          showDate: Tsu.Boolean(),
+          showMinutes: Tsu.Boolean(),
+          showSeconds: Tsu.Boolean()
         }),
-        Tsu.Union(
+        Tsu.Intersection(
           Tsu.Object({
-            quote: Tsu.Enum(
-              Tsu.Literal('hitokoto'),
-              ...Object.keys(QUOTES).map((k) => Tsu.Literal(k as keyof typeof QUOTES))
-            )
+            type: Tsu.Literal('quote')
           }),
-          Tsu.Object({
-            quote: Tsu.Literal('custom'),
-            code: Tsu.String()
-          })
-        )
-      ),
-      Tsu.Object({
-        type: Tsu.Literal('greeting'),
-        name: Tsu.String()
-      }),
-      Tsu.Object({
-        type: Tsu.Literal('search'),
-        engine: Tsu.String()
-      }),
-      Tsu.Object({
-        type: Tsu.Literal('links'),
-        showIcon: Tsu.Boolean(),
-        links: Tsu.Array(
-          Tsu.Object({
-            name: Tsu.String(),
-            url: Tsu.String()
-          })
-        )
-      }),
-      Tsu.Object({
-        type: Tsu.Literal('location'),
-        mode: Tsu.Enum(Tsu.Literal('auto'), Tsu.Literal('manual')),
-        city: Tsu.String()
-      }),
-      Tsu.Object({
-        type: Tsu.Literal('weather'),
-        unit: Tsu.Enum(Tsu.Literal('celsius'), Tsu.Literal('fahrenheit')),
-        mode: Tsu.Enum(Tsu.Literal('auto'), Tsu.Literal('manual')),
-        city: Tsu.String(),
-        showDetails: Tsu.Boolean()
-      })
+          Tsu.Union(
+            Tsu.Object({
+              quote: Tsu.Enum(
+                Tsu.Literal('hitokoto'),
+                ...Object.keys(QUOTES).map((k) => Tsu.Literal(k as keyof typeof QUOTES))
+              )
+            }),
+            Tsu.Object({
+              quote: Tsu.Literal('custom'),
+              code: Tsu.String()
+            })
+          )
+        ),
+        Tsu.Object({
+          type: Tsu.Literal('greeting'),
+          name: Tsu.String()
+        }),
+        Tsu.Object({
+          type: Tsu.Literal('search'),
+          engine: Tsu.String()
+        }),
+        Tsu.Object({
+          type: Tsu.Literal('links'),
+          showIcon: Tsu.Boolean(),
+          links: Tsu.Array(
+            Tsu.Object({
+              name: Tsu.String(),
+              url: Tsu.String()
+            })
+          )
+        }),
+        Tsu.Object({
+          type: Tsu.Literal('location'),
+          mode: Tsu.Enum(Tsu.Literal('auto'), Tsu.Literal('manual')),
+          city: Tsu.String()
+        }),
+        Tsu.Object({
+          type: Tsu.Literal('weather'),
+          unit: Tsu.Enum(Tsu.Literal('celsius'), Tsu.Literal('fahrenheit')),
+          mode: Tsu.Enum(Tsu.Literal('auto'), Tsu.Literal('manual')),
+          city: Tsu.String(),
+          showDetails: Tsu.Boolean()
+        })
+      )
     )
-  ),
-  widgetsPosition: Tsu.Enum(
-    Tsu.Literal('top-left'),
-    Tsu.Literal('top-center'),
-    Tsu.Literal('top-right'),
-    Tsu.Literal('center-left'),
-    Tsu.Literal('center'),
-    Tsu.Literal('center-right'),
-    Tsu.Literal('bottom-left'),
-    Tsu.Literal('bottom-center'),
-    Tsu.Literal('bottom-right')
   ),
   language: Tsu.Enum(Tsu.Literal('en_US'), Tsu.Literal('ja_JP'), Tsu.Literal('zh_TW'), Tsu.Literal('zh_CN'))
 })
