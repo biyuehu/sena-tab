@@ -45,6 +45,7 @@ export const DEFAULT_SETTINGS: Settings = {
   widgets: [
     {
       position: 'center',
+      size: 'md',
       type: 'time',
       format: '24h',
       showDate: false,
@@ -53,16 +54,19 @@ export const DEFAULT_SETTINGS: Settings = {
     },
     {
       position: 'center',
+      size: 'md',
       type: 'greeting',
       name: ''
     },
     {
       position: 'center',
+      size: 'md',
       type: 'search',
       engine: 'google'
     },
     {
       position: 'center',
+      size: 'md',
       type: 'quote',
       quote: 'ce'
     }

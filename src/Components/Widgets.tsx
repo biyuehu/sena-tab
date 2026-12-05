@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { f } from '@/i18n'
 import type { Settings } from '@/store/schema'
 import { Clock, Location, Search, Weather } from './Widgets/index'
@@ -134,7 +134,11 @@ const Widgets: React.FC<WidgetsProps> = ({ widgets, language }) => {
       }
     }
     const list = grouped.get(widget.position) ?? []
-    list.push(<Fragment key={index.toFixed()}>{element}</Fragment>)
+    list.push(
+      <div key={index.toFixed()} className={`widget-item widget-size-${widget.size}`}>
+        {element}
+      </div>
+    )
     grouped.set(widget.position, list)
   }
 

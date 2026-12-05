@@ -12,13 +12,29 @@ interface WidgetsEditorProps {
 }
 
 const DEFAULTS_BY_TYPE: Record<Widget['type'], Widget> = {
-  time: { position: 'center', type: 'time', format: '24h', showDate: false, showMinutes: true, showSeconds: false },
-  greeting: { position: 'center', type: 'greeting', name: '' },
-  search: { position: 'center', type: 'search', engine: 'google' },
-  quote: { position: 'center', type: 'quote', quote: 'ce' },
-  links: { position: 'center', type: 'links', showIcon: true, links: [] },
-  location: { position: 'center', type: 'location', mode: 'auto', city: '' },
-  weather: { position: 'center', type: 'weather', unit: 'celsius', mode: 'auto', city: '', showDetails: false }
+  time: {
+    position: 'center',
+    size: 'md',
+    type: 'time',
+    format: '24h',
+    showDate: false,
+    showMinutes: true,
+    showSeconds: false
+  },
+  greeting: { position: 'center', size: 'md', type: 'greeting', name: '' },
+  search: { position: 'center', size: 'md', type: 'search', engine: 'google' },
+  quote: { position: 'center', size: 'md', type: 'quote', quote: 'ce' },
+  links: { position: 'center', size: 'md', type: 'links', showIcon: true, links: [] },
+  location: { position: 'center', size: 'md', type: 'location', mode: 'auto', city: '' },
+  weather: {
+    position: 'center',
+    size: 'md',
+    type: 'weather',
+    unit: 'celsius',
+    mode: 'auto',
+    city: '',
+    showDetails: false
+  }
 }
 
 const SEARCH_ENGINE_OPTIONS = ENGINES.map(({ key, name }) => ({ value: key, label: name }))
@@ -99,8 +115,8 @@ const WidgetFields: React.FC<{
             onChange={(quote) =>
               onChange(
                 quote === 'custom'
-                  ? { position: widget.position, type: 'quote', quote: 'custom', code: '' }
-                  : { position: widget.position, type: 'quote', quote }
+                  ? { position: widget.position, size: widget.size, type: 'quote', quote: 'custom', code: '' }
+                  : { position: widget.position, size: widget.size, type: 'quote', quote }
               )
             }
           />
@@ -285,6 +301,16 @@ const WidgetsEditor: React.FC<WidgetsEditorProps> = ({ value, onChange }) => {
               { value: 'bottom-right' as const, label: t`config.widget.position.bottomRight` }
             ]}
             onChange={(position) => updateAt(index, { ...widget, position })}
+          />
+          <SelectField
+            label={t`config.widget.size`}
+            value={widget.size}
+            options={[
+              { value: 'sm' as const, label: t`config.widget.size.sm` },
+              { value: 'md' as const, label: t`config.widget.size.md` },
+              { value: 'lg' as const, label: t`config.widget.size.lg` }
+            ]}
+            onChange={(size) => updateAt(index, { ...widget, size })}
           />
           <WidgetFields
             widget={widget}

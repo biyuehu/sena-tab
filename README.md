@@ -48,11 +48,6 @@ You can also use the `sena-tab` webpage by visiting [https://t.himeno-sena.com](
 - 日本語 (Japanese)
 - 繁體中文 (Traditional Chinese)
 
-<!-- ## TODO
-
-- [ ] Customizable widgets size
-- [ ] Customizable widgets font size and other styles -->
-
 ## About
 
 `Sena` comes from the character **姬野星奏(Himeno Sena)** in the Japanese visual novel

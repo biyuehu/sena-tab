@@ -577,3 +577,15 @@ footer > div:last-child {
   border-radius: 4px;
   background: #f9fafb;
 }
+
+.widget-size-sm {
+  zoom: 0.8;
+}
+
+.widget-size-md {
+  zoom: 1;
+}
+
+.widget-size-lg {
+  zoom: 1.25;
+}

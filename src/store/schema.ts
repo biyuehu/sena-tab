@@ -18,6 +18,8 @@ const positionSchema = Tsu.Enum(
   Tsu.Literal('bottom-right')
 )
 
+const sizeSchema = Tsu.Enum(Tsu.Literal('sm'), Tsu.Literal('md'), Tsu.Literal('lg'))
+
 export const settingsSchema = Tsu.Object({
   background: Tsu.Custom<
     | { type: 'url'; url: string[]; blur: number; luminosity: number }
@@ -65,7 +67,8 @@ export const settingsSchema = Tsu.Object({
   widgets: Tsu.Array(
     Tsu.Intersection(
       Tsu.Object({
-        position: positionSchema
+        position: positionSchema,
+        size: sizeSchema
       }),
       Tsu.Union(
         Tsu.Object({
