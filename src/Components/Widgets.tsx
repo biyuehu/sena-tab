@@ -1,8 +1,7 @@
 import { Fragment, useEffect, useState } from 'react'
-import { ENGINES } from '@/constants/mapping'
-import { f, t } from '@/i18n'
+import { f } from '@/i18n'
 import type { Settings } from '@/store/schema'
-import { Clock, Location, Weather } from './Widgets/index'
+import { Clock, Location, Search, Weather } from './Widgets/index'
 
 interface WidgetsProps {
   widgets: Settings['widgets']
@@ -34,13 +33,6 @@ const Widgets: React.FC<WidgetsProps> = ({ widgets, language }) => {
       })()
     )
   }, [currentTime])
-
-  const handleSearch = (event: React.KeyboardEvent<HTMLInputElement>, url: string) => {
-    if (event.key === 'Enter') {
-      const value = encodeURIComponent((event.target as HTMLInputElement).value)
-      window.location.href = url.replaceAll('{value}', value)
-    }
-  }
 
   const locationWidget = widgets.find(
     (w): w is Extract<Settings['widgets'][number], { type: 'location' }> => w.type === 'location'
@@ -96,16 +88,7 @@ const Widgets: React.FC<WidgetsProps> = ({ widgets, language }) => {
             break
           }
           case 'search': {
-            const result = ENGINES.find((el) => el.key === widget.engine)
-            element = (
-              <div className="search-box">
-                <input
-                  type="text"
-                  placeholder={result?.name ? f('search.placeholder.0', result.name) : t`search.placeholder.1`}
-                  onKeyPress={(event) => handleSearch(event, result?.search_url ?? widget.engine)}
-                />
-              </div>
-            )
+            element = <Search engine={widget.engine} />
             break
           }
           case 'quote': {

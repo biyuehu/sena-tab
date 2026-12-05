@@ -56,6 +56,14 @@ const App: React.FC = () => {
           document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()
           break
         }
+        case '/': {
+          const searchInput = document.querySelector<HTMLInputElement>('.search-box input')
+          if (searchInput) {
+            event.preventDefault()
+            searchInput.focus()
+          }
+          break
+        }
         default: {
           break
         }

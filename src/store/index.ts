@@ -19,6 +19,7 @@ interface StoreState {
     bingInfo: string
     backgroundMask: boolean
     backgroundPlaying: boolean
+    searchHistory: string[]
   }
   settings: typeof DEFAULT_SETTINGS
   isUnsplashUpdatedExpired: () => boolean
@@ -30,6 +31,8 @@ interface StoreState {
   toggleBackgroundMask: () => void
   getBackgroundPlaying: () => boolean
   toggleBackgroundPlaying: () => void
+  addSearchHistory: (query: string) => void
+  removeSearchHistory: (query: string) => void
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -75,7 +78,8 @@ const useStore = create<StoreState>()(
         bingUrl: '',
         bingInfo: '',
         backgroundMask: true,
-        backgroundPlaying: true
+        backgroundPlaying: true,
+        searchHistory: []
       } as StoreState['cache'],
       settings: DEFAULT_SETTINGS,
 
@@ -165,6 +169,26 @@ const useStore = create<StoreState>()(
         set(({ cache }) => ({ cache: { ...cache, backgroundPlaying: !cache.backgroundPlaying } }))
       },
 
+      addSearchHistory(query) {
+        const trimmed = query.trim()
+        if (!trimmed) return
+        set(({ cache }) => ({
+          cache: {
+            ...cache,
+            searchHistory: [trimmed, ...cache.searchHistory.filter((item) => item !== trimmed)].slice(0, 10)
+          }
+        }))
+      },
+
+      removeSearchHistory(query) {
+        set(({ cache }) => ({
+          cache: {
+            ...cache,
+            searchHistory: cache.searchHistory.filter((item) => item !== query)
+          }
+        }))
+      },
+
       setSettings(newSettings) {
         set(({ settings }) => ({
           settings: { ...settings, ...newSettings }
@@ -179,6 +203,10 @@ const useStore = create<StoreState>()(
         return {
           ...currentState,
           ...persisted,
+          cache: {
+            ...currentState.cache,
+            ...(persisted.cache ?? {})
+          },
           settings: {
             ...currentState.settings,
             ...(persisted.settings ?? {})
