@@ -24,6 +24,24 @@ const Background: React.FC<BackgroundProps> = ({ settings }) => {
   const [info, setInfo] = useState('')
   const [isNext, setIsNext] = useState(false)
 
+  const applyUnsplash = (result: { url?: string; htmlLink?: string; userLink?: string; user?: string }): void => {
+    if (settings.type !== 'unsplash') return
+    const mask = backgroundMask
+      ? (() => {
+          if (settings.luminosity < 0) setIsLight(true)
+          return {
+            filter: `blur(${settings.blur}px)`,
+            transform: `scale(${settings.blur * 0.002} + 1)`,
+            opacity: Math.abs(settings.luminosity / 100)
+          }
+        })()
+      : {}
+    setStyle({ backgroundImage: `url(${result?.url})`, ...mask })
+    setInfo(
+      /* html */ `<a href="${result?.htmlLink}" target="_blank">Photo</a>, <a href="${result?.userLink}" target="_blank">${result?.user}</a>, <a href="https://unsplash.com" target="_blank">Unsplash</a>`
+    )
+  }
+
   useEffect(() => {
     const generateMaskStyle = ({ blur, luminosity }: { blur: number; luminosity: number }): React.CSSProperties => {
       if (!backgroundMask) return {}
@@ -90,7 +108,7 @@ const Background: React.FC<BackgroundProps> = ({ settings }) => {
                   src={ArrowLeft}
                   alt={t`unsplash.previous`}
                   title={t`unsplash.previous`}
-                  onClick={() => getUnsplashBackground(-1)}
+                  onClick={() => getUnsplashBackground(-1).then(applyUnsplash)}
                 />
               )}
               <img
@@ -103,7 +121,7 @@ const Background: React.FC<BackgroundProps> = ({ settings }) => {
                 src={ArrowRight}
                 alt={t`unsplash.next`}
                 title={t`unsplash.next`}
-                onClick={() => getUnsplashBackground(1)}
+                onClick={() => getUnsplashBackground(1).then(applyUnsplash)}
               />
             </>
           )}
